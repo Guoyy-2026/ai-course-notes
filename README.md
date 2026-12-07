@@ -1,0 +1,93 @@
+# 人工智能课程学习笔记
+
+> 版本：1.0  
+> 整理日期：2026-12-07  
+> 内容范围：人工智能基础、DeepSeek API、GitHub 网页协作
+
+这是一套“概念理解 + 动手实践 + 复习自测”三合一的课程笔记。内容按照真实学习顺序组织：先理解人工智能在解决什么问题，再通过 API 让模型进入自己的程序，最后用 GitHub 管理文件和协作过程。
+
+## 学习地图
+
+```text
+人工智能基础
+     ↓  理解概念与流程
+DeepSeek API
+     ↓  让模型可被程序调用
+GitHub
+     ↓  保存、展示与协作
+持续实践与复习
+```
+
+| 模块 | 核心问题 | 学完后应能完成 |
+| --- | --- | --- |
+| 01 人工智能基础 | 机器怎样从数据中得到判断能力？ | 用“数据—模型—训练—评估—推理”解释一个 AI 应用 |
+| 02 DeepSeek API | 程序怎样安全地调用大模型？ | 使用环境变量和 API Key 发出一次对话请求 |
+| 03 GitHub 网页协作 | 文件怎样保存、追踪和多人协作？ | 创建仓库、提交修改、提出 Issue 和 Pull Request |
+| 04 复习速查 | 怎样快速找回重点？ | 完成 10 分钟自测，定位薄弱知识点 |
+
+## 文件导航
+
+- [01 人工智能基础](01-人工智能基础.md)
+- [02 DeepSeek API](02-DeepSeek-API.md)
+- [03 GitHub 网页协作](03-GitHub-网页协作.md)
+- [04 复习速查](04-复习速查.md)
+- [学习进度清单](学习进度清单.md)
+- [网页阅读版](index.html)
+- [PDF 打印版](人工智能课程笔记.pdf)
+
+配套实践文件：
+
+- `examples/deepseek_chat.py`：使用 OpenAI Python SDK 调用 DeepSeek API 的最小示例。
+- `examples/requirements.txt`：示例所需的 Python 依赖。
+- `.env.example`：环境变量格式示例，不含真实密钥。
+- `.gitignore`：防止 `.env`、缓存等敏感或临时文件进入仓库。
+
+## 学习安排
+
+### 第 1 天：建立全局认识
+
+1. 阅读“人工智能基础”。
+2. 用自己的话画出：数据 → 特征 → 模型 → 预测 → 评估。
+3. 区分 AI、机器学习、深度学习、生成式 AI 和 LLM。
+4. 完成章末自测题。
+
+### 第 2 天：完成 API 最小闭环
+
+1. 在 DeepSeek 开放平台创建 API Key。
+2. 把 Key 放进本地 `.env`，不要粘贴到公开聊天、截图或代码中。
+3. 安装依赖并运行示例，得到一次模型回答。
+4. 修改提示词，观察输出变化。
+5. 完成一次错误排查记录。
+
+### 第 3 天：用 GitHub 展示成果
+
+1. 创建私有或公开仓库。
+2. 上传本套笔记和一个练习文件。
+3. 使用 README 说明项目。
+4. 创建一条 Issue 记录“下一步要补充什么”。
+5. 在网页中新建分支并提交一次修改，再发起 Pull Request。
+
+## 首先纠正一个常见说法
+
+“使用 DeepSeek API Key 登录 ChatGPT”在严格意义上并不成立。ChatGPT 是面向用户的聊天产品，DeepSeek API Key 是调用 DeepSeek 模型的开发者凭证，两者不是同一个账号系统。
+
+正确理解是：
+
+- DeepSeek API 可以使用与 OpenAI API 兼容的调用格式。
+- 在一些支持“自定义 API 地址”的客户端或程序里，可以填写 DeepSeek 的 `base_url` 和 API Key 来调用 DeepSeek 模型。
+- API Key 不会把用户登录到 ChatGPT 网页，也不等同于 ChatGPT 账户。
+
+## 安全底线
+
+- 永远不要把真实 API Key 写进 README、截图、公开仓库或聊天消息。
+- 密钥泄露后应立即在平台撤销并重新生成。
+- 使用单独的密钥、设置额度，并定期检查用量。
+- 提交前查看 `git diff`，确认没有把 `.env` 或密钥带入版本历史。
+
+## 官方参考
+
+- [DeepSeek API：首次调用 API](https://api-docs.deepseek.com/zh-cn/)
+- [GitHub 文档：GitHub 帐户入门](https://docs.github.com/zh/get-started/onboarding/getting-started-with-your-github-account)
+- [GitHub 文档：创建仓库](https://docs.github.com/zh/repositories/creating-and-managing-repositories/creating-a-new-repository)
+
+> 产品界面、模型名称和价格可能变化。实践前应再次查看官方文档；本笔记把容易变化的细节单独标出，避免死记。
