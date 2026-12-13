@@ -8,6 +8,8 @@
 
 这是一套“概念理解 + 动手实践 + 复习自测”三合一的课程笔记。内容按照真实学习顺序组织：先理解人工智能在解决什么问题，再通过 API 让模型进入自己的程序，用 [GitHub](https://github.com/) 管理文件和协作过程，最后通过 [Agent Skills](https://agentskills.io) 把专业任务流程交给 Agent 复用。
 
+> **在线阅读：** [打开完整单页网页版](https://guoyy-2026.github.io/ai-course-notes/)
+
 ## 学习地图
 
 ```text
@@ -38,7 +40,8 @@ Skills 与 Agent
 - [04 Skills 与 Agent](04-Skills与Agent.md)
 - [05 复习速查](05-复习速查.md)
 - [学习进度清单](学习进度清单.md)
-- [网页阅读版](index.html)
+- [在线单页完整版](https://guoyy-2026.github.io/ai-course-notes/)
+- [网页源文件](index.html)
 - [PDF 打印版](人工智能课程笔记.pdf)
 
 配套实践文件：
@@ -47,6 +50,18 @@ Skills 与 Agent
 - `examples/requirements.txt`：示例所需的 Python 依赖。
 - `.env.example`：环境变量格式示例，不含真实密钥。
 - `.gitignore`：防止 `.env`、缓存等敏感或临时文件进入仓库。
+
+## 网页版说明
+
+[index.html](index.html) 是单页阅读入口，会按课程顺序加载全部 Markdown 笔记，并在同一页面中提供目录、公式、代码块、表格、打印和移动端阅读。
+
+Markdown 内容更新后，可在项目根目录运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build-site.ps1
+```
+
+网页由 GitHub Pages 直接发布，不需要另外部署服务器。
 
 ## 课程安排
 

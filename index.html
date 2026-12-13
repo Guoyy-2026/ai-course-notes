@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="人工智能课程学习笔记：基础知识、DeepSeek API、GitHub 网页协作与 Skills。"
+      content="人工智能课程完整网页笔记：基础理论、DeepSeek API、GitHub、Skills、复习与学习清单。"
     />
     <meta name="theme-color" content="#15213b" />
-    <title>AI 学习手册｜课程笔记</title>
+    <title>人工智能课程笔记｜完整网页版</title>
+    <link rel="stylesheet" href="assets/katex/katex.min.css" />
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
@@ -16,56 +17,51 @@
       <span id="reading-progress-bar"></span>
     </div>
 
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" aria-label="返回学习总览">
-        <span class="brand-mark" aria-hidden="true">
-          <span>AI</span>
-        </span>
+    <aside class="sidebar reader-sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="返回完整笔记首页">
+        <span class="brand-mark" aria-hidden="true"><span>AI</span></span>
         <span class="brand-copy">
-          <strong>AI 学习手册</strong>
-          <small>Course Notes · 2026</small>
+          <strong>AI 课程全集</strong>
+          <small>One Page · 2026</small>
         </span>
       </a>
 
-      <nav class="side-nav" aria-label="页面目录">
+      <nav class="side-nav" aria-label="完整笔记目录">
         <a class="nav-link active" href="#overview">
-          <span class="nav-number">00</span>
-          <span>学习总览</span>
+          <span class="nav-number">00</span><span>学习总览</span>
         </a>
-        <a class="nav-link" href="#foundations">
-          <span class="nav-number">01</span>
-          <span>人工智能基础</span>
+        <a class="nav-link" href="#lesson-01">
+          <span class="nav-number">01</span><span>人工智能基础</span>
         </a>
-        <a class="nav-link" href="#api">
-          <span class="nav-number">02</span>
-          <span>DeepSeek API</span>
+        <a class="nav-link" href="#lesson-02">
+          <span class="nav-number">02</span><span>DeepSeek API</span>
         </a>
-        <a class="nav-link" href="#github">
-          <span class="nav-number">03</span>
-          <span>GitHub 协作</span>
+        <a class="nav-link" href="#lesson-03">
+          <span class="nav-number">03</span><span>GitHub 协作</span>
         </a>
-        <a class="nav-link" href="#skills">
-          <span class="nav-number">04</span>
-          <span>Skills 与 Agent</span>
+        <a class="nav-link" href="#lesson-04">
+          <span class="nav-number">04</span><span>Skills 与 Agent</span>
         </a>
         <a class="nav-link" href="#review">
-          <span class="nav-number">05</span>
-          <span>复习与自测</span>
+          <span class="nav-number">05</span><span>复习速查</span>
+        </a>
+        <a class="nav-link" href="#learning-progress">
+          <span class="nav-number">06</span><span>学习进度</span>
         </a>
       </nav>
 
       <div class="sidebar-note">
-        <span class="note-icon" aria-hidden="true">!</span>
+        <span class="note-icon" aria-hidden="true">✓</span>
         <div>
-          <strong>密钥安全</strong>
-          <p>API Key 只放本地 `.env`，绝不提交到公开仓库。</p>
+          <strong>单页完整版</strong>
+          <p>全部课程按顺序排在当前页面，无需逐篇打开。</p>
         </div>
       </div>
 
       <div class="sidebar-links">
-        <a href="README.md">打开 README</a>
-        <a href="04-Skills与Agent.md">打开 Skills 笔记</a>
-        <a href="05-复习速查.md">打开速查表</a>
+        <a href="https://github.com/Guoyy-2026/ai-course-notes" target="_blank" rel="noreferrer">GitHub 仓库</a>
+        <a href="人工智能课程笔记.pdf">PDF 打印版</a>
+        <a href="README.md">README</a>
       </div>
     </aside>
 
@@ -78,12 +74,10 @@
           aria-label="打开目录"
           aria-controls="sidebar"
           aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
+        ><span></span><span></span><span></span></button>
         <div class="topbar-title">
           <span class="status-dot"></span>
-          <span>人工智能课程笔记</span>
+          <span>人工智能课程笔记 · 完整网页版</span>
         </div>
         <div class="topbar-actions">
           <button
@@ -92,1146 +86,208 @@
             type="button"
             aria-label="切换深色模式"
             title="切换深色模式"
-          >
-            <span class="theme-icon" aria-hidden="true">◐</span>
-          </button>
-          <button
-            class="print-button"
-            id="print-button"
-            type="button"
-            title="打印或导出 PDF"
-          >
-            打印 / PDF
-          </button>
+          ><span class="theme-icon" aria-hidden="true">◐</span></button>
+          <button class="print-button" id="print-button" type="button">打印 / PDF</button>
         </div>
       </header>
 
-      <main>
-        <section class="hero section-anchor" id="overview">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <div class="eyebrow light">LEARNING NOTES · 2026</div>
-              <h1>
-                从理解智能，
-                <br />
-                到调用模型。
-              </h1>
-              <p class="hero-lead">
-                一套把“知识、工具、协作与 Skills”串起来的 AI 课程笔记。
-                先建立基础概念，再完成 API 最小闭环，用 GitHub 留下成长记录，最后让 Agent 通过 Skill 复用专业流程。
-              </p>
-              <div class="hero-actions">
-                <a class="primary-button" href="#foundations">
-                  开始复习
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <a class="ghost-button" href="README.md">查看完整目录</a>
-              </div>
-            </div>
-
-            <div class="hero-orbit" aria-label="三次课程学习主线">
-              <div class="orbit-ring ring-one"></div>
-              <div class="orbit-ring ring-two"></div>
-              <div class="orbit-core">
-                <span>AI</span>
-                <small>学习闭环</small>
-              </div>
-              <div class="orbit-node node-one">
-                <strong>01</strong>
-                <span>理论基础</span>
-              </div>
-              <div class="orbit-node node-two">
-                <strong>02</strong>
-                <span>模型接口</span>
-              </div>
-              <div class="orbit-node node-three">
-                <strong>03</strong>
-                <span>协作与技能</span>
-              </div>
+      <main class="reader-main">
+        <section class="hero section-anchor reader-hero" id="overview">
+          <div class="hero-copy">
+            <div class="eyebrow light">AI COURSE NOTES · COMPLETE EDITION</div>
+            <h1>所有笔记，<br />都在这一页。</h1>
+            <p class="hero-lead">
+              从人工智能基础、DeepSeek API、GitHub 协作，到 Skills 与 Agent。
+              课程正文、复习自测和学习清单已按学习顺序合并，向下滚动即可连续阅读。
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#lesson-01">从头阅读 <span>↓</span></a>
+              <a class="ghost-button" href="#lesson-04">直达 Skills</a>
             </div>
           </div>
-
+          <div class="reader-overview">
+            <span>完整阅读路线</span>
+            <ol>
+              <li><strong>01</strong> 建立人工智能基础认知</li>
+              <li><strong>02</strong> 用 API 连接模型</li>
+              <li><strong>03</strong> 用 GitHub 保存协作</li>
+              <li><strong>04</strong> 用 Skills 扩展 Agent</li>
+              <li><strong>05</strong> 复习、自测与实践</li>
+            </ol>
+          </div>
           <div class="hero-stats">
-            <div class="stat">
-              <strong>3</strong>
-              <span>次课程</span>
+            <div class="stat"><strong>3</strong><span>次课程</span></div>
+            <div class="stat"><strong>5</strong><span>份完整笔记</span></div>
+            <div class="stat"><strong>1</strong><span>个阅读页面</span></div>
+            <div class="stat"><strong>∞</strong><span>持续更新</span></div>
+          </div>
+        </section>
+
+        <section class="section-block note-article section-anchor" id="lesson-01">
+          <header class="chapter-header">
+            <div class="chapter-index">01</div>
+            <div class="chapter-heading">
+              <div class="eyebrow">FOUNDATIONS · 2026 年 11 月 16 日</div>
+              <h2>人工智能基础理论</h2>
+              <p>从概念关系、发展脉络和学习流程出发，建立人工智能的整体认知。</p>
             </div>
-            <div class="stat">
-              <strong>5</strong>
-              <span>个阅读模块</span>
+            <div class="chapter-meta">
+              <span>第 1 课</span>
+              <a href="01-人工智能基础.md" target="_blank" rel="noreferrer">查看 Markdown ↗</a>
             </div>
-            <div class="stat">
-              <strong>11</strong>
-              <span>项实践关卡</span>
+          </header>
+          <div class="chapter-layout">
+            <aside class="article-toc" aria-label="人工智能基础理论目录">
+              <span>本节目录</span>
+              <nav></nav>
+            </aside>
+            <div class="markdown-body" data-markdown="01-人工智能基础.md">
+              <div class="markdown-loading">正在加载完整笔记…</div>
             </div>
-            <div class="stat">
-              <strong>∞</strong>
-              <span>持续迭代</span>
+          </div>
+        </section>
+        <section class="section-block note-article section-anchor" id="lesson-02">
+          <header class="chapter-header">
+            <div class="chapter-index">02</div>
+            <div class="chapter-heading">
+              <div class="eyebrow">MODEL API · 2026 年 11 月 30 日</div>
+              <h2>DeepSeek API 与模型连接</h2>
+              <p>掌握 API Key、兼容客户端配置、最小调用示例和常见错误排查。</p>
+            </div>
+            <div class="chapter-meta">
+              <span>第 2 课（上）</span>
+              <a href="02-DeepSeek-API.md" target="_blank" rel="noreferrer">查看 Markdown ↗</a>
+            </div>
+          </header>
+          <div class="chapter-layout">
+            <aside class="article-toc" aria-label="DeepSeek API 与模型连接目录">
+              <span>本节目录</span>
+              <nav></nav>
+            </aside>
+            <div class="markdown-body" data-markdown="02-DeepSeek-API.md">
+              <div class="markdown-loading">正在加载完整笔记…</div>
+            </div>
+          </div>
+        </section>
+        <section class="section-block note-article section-anchor" id="lesson-03">
+          <header class="chapter-header">
+            <div class="chapter-index">03</div>
+            <div class="chapter-heading">
+              <div class="eyebrow">COLLABORATION · 2026 年 11 月 30 日</div>
+              <h2>GitHub 网站与网页协作</h2>
+              <p>从创建仓库和上传文件，到 Commit、Issue、分支和 Pull Request。</p>
+            </div>
+            <div class="chapter-meta">
+              <span>第 2 课（下）</span>
+              <a href="03-GitHub-网页协作.md" target="_blank" rel="noreferrer">查看 Markdown ↗</a>
+            </div>
+          </header>
+          <div class="chapter-layout">
+            <aside class="article-toc" aria-label="GitHub 网站与网页协作目录">
+              <span>本节目录</span>
+              <nav></nav>
+            </aside>
+            <div class="markdown-body" data-markdown="03-GitHub-网页协作.md">
+              <div class="markdown-loading">正在加载完整笔记…</div>
+            </div>
+          </div>
+        </section>
+        <section class="section-block note-article section-anchor" id="lesson-04">
+          <header class="chapter-header">
+            <div class="chapter-index">04</div>
+            <div class="chapter-heading">
+              <div class="eyebrow">AGENT SKILLS · 2026 年 12 月 7 日</div>
+              <h2>Skills 与 Agent</h2>
+              <p>理解 Agent 调用 Skill 的原理，并按类别查找常用 Skill。</p>
+            </div>
+            <div class="chapter-meta">
+              <span>第 3 课</span>
+              <a href="04-Skills与Agent.md" target="_blank" rel="noreferrer">查看 Markdown ↗</a>
+            </div>
+          </header>
+          <div class="chapter-layout">
+            <aside class="article-toc" aria-label="Skills 与 Agent目录">
+              <span>本节目录</span>
+              <nav></nav>
+            </aside>
+            <div class="markdown-body" data-markdown="04-Skills与Agent.md">
+              <div class="markdown-loading">正在加载完整笔记…</div>
+            </div>
+          </div>
+        </section>
+        <section class="section-block note-article section-anchor" id="review">
+          <header class="chapter-header">
+            <div class="chapter-index">05</div>
+            <div class="chapter-heading">
+              <div class="eyebrow">RECAP · 10 分钟总复习</div>
+              <h2>复习速查与自测</h2>
+              <p>用知识链、术语卡、错误码和自测题快速回顾全部课程。</p>
+            </div>
+            <div class="chapter-meta">
+              <span>课程复习</span>
+              <a href="05-复习速查.md" target="_blank" rel="noreferrer">查看 Markdown ↗</a>
+            </div>
+          </header>
+          <div class="chapter-layout">
+            <aside class="article-toc" aria-label="复习速查与自测目录">
+              <span>本节目录</span>
+              <nav></nav>
+            </aside>
+            <div class="markdown-body" data-markdown="05-复习速查.md">
+              <div class="markdown-loading">正在加载完整笔记…</div>
+            </div>
+          </div>
+        </section>
+        <section class="section-block note-article section-anchor" id="learning-progress">
+          <header class="chapter-header">
+            <div class="chapter-index">06</div>
+            <div class="chapter-heading">
+              <div class="eyebrow">CHECKLIST · 可持续更新</div>
+              <h2>学习进度清单</h2>
+              <p>逐项检查概念理解、API 实践、GitHub 协作与 Skills 能力。</p>
+            </div>
+            <div class="chapter-meta">
+              <span>实践清单</span>
+              <a href="学习进度清单.md" target="_blank" rel="noreferrer">查看 Markdown ↗</a>
+            </div>
+          </header>
+          <div class="chapter-layout">
+            <aside class="article-toc" aria-label="学习进度清单目录">
+              <span>本节目录</span>
+              <nav></nav>
+            </aside>
+            <div class="markdown-body" data-markdown="学习进度清单.md">
+              <div class="markdown-loading">正在加载完整笔记…</div>
             </div>
           </div>
         </section>
 
-        <section class="section-block">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">LEARNING MAP</div>
-              <h2>先看全局，再拆细节</h2>
-            </div>
-            <p>
-              四个技术模块不是孤立知识，而是一条从“理解”到“调用”、“沉淀”再到“扩展”的学习链。
-            </p>
-          </div>
 
-          <div class="path-visual" aria-label="学习路径">
-            <a class="path-card path-theory" href="#foundations">
-              <span class="path-index">01</span>
-              <span class="path-icon" aria-hidden="true">◎</span>
-              <strong>建立理解</strong>
-              <small>概念 · 流程 · 评估</small>
-            </a>
-            <span class="path-arrow" aria-hidden="true">→</span>
-            <a class="path-card path-api" href="#api">
-              <span class="path-index">02</span>
-              <span class="path-icon" aria-hidden="true">⌁</span>
-              <strong>连接模型</strong>
-              <small>密钥 · 请求 · 回答</small>
-            </a>
-            <span class="path-arrow" aria-hidden="true">→</span>
-            <a class="path-card path-github" href="#github">
-              <span class="path-index">03</span>
-              <span class="path-icon" aria-hidden="true">↗</span>
-              <strong>沉淀协作</strong>
-              <small>仓库 · 提交 · 审查</small>
-            </a>
-            <span class="path-arrow" aria-hidden="true">→</span>
-            <a class="path-card path-skills" href="#skills">
-              <span class="path-index">04</span>
-              <span class="path-icon" aria-hidden="true">✦</span>
-              <strong>扩展流程</strong>
-              <small>Skill · Tool · Agent</small>
-            </a>
-          </div>
-
-          <div class="overview-grid">
-            <article class="summary-card">
-              <span class="summary-label">基础认知</span>
-              <h3>模型不是魔法</h3>
-              <p>
-                它从数据中寻找规律，通过损失函数与优化算法调整参数，再对新输入作出预测或生成。
-              </p>
-              <code>数据 → 模型 → 训练 → 推理</code>
-            </article>
-            <article class="summary-card">
-              <span class="summary-label">接口思维</span>
-              <h3>API 是一条请求链</h3>
-              <p>
-                程序带上鉴权信息和消息，远程服务运行模型并把结果返回。密钥只是凭证，不是聊天登录密码。
-              </p>
-              <code>Key → Request → Response</code>
-            </article>
-            <article class="summary-card">
-              <span class="summary-label">协作习惯</span>
-              <h3>修改应当可追踪</h3>
-              <p>
-                每次提交说明一个明确变化，每个 Issue 记录一个明确问题，每次 PR 留下一次可审查的讨论。
-              </p>
-              <code>Issue → Branch → PR → Merge</code>
-            </article>
-            <article class="summary-card">
-              <span class="summary-label">能力封装</span>
-              <h3>Skill 教 Agent 怎样做</h3>
-              <p>
-                Agent 先匹配名称与描述，再加载完整流程和所需资源；Skill 不会绕过工具权限。
-              </p>
-              <code>Match → Load → Act → Verify</code>
-            </article>
-          </div>
-        </section>
-
-        <section class="section-block section-anchor" id="foundations">
-          <div class="section-heading module-heading">
-            <div>
-              <div class="eyebrow">第 1 课 · 2026-11-16 · FOUNDATIONS</div>
-              <h2>人工智能基础</h2>
-            </div>
-            <p class="chapter-goal">
-              <span>本章抓手</span>
-              用一条流程解释任何 AI 应用，用正确指标判断模型是否真的有效。
-            </p>
-          </div>
-
-          <div class="concept-board">
-            <article class="concept-visual">
-              <div class="concept-rings" aria-label="AI 概念关系图">
-                <div class="concept-ring concept-ai">
-                  <span class="ring-label">AI</span>
-                  <div class="concept-ring concept-ml">
-                    <span class="ring-label">ML</span>
-                    <div class="concept-ring concept-dl">
-                      <span class="ring-label">DL</span>
-                      <div class="concept-ring concept-llm">
-                        <span>LLM</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p>
-                AI 是最大范围；机器学习让程序从数据学习；深度学习使用多层神经网络；LLM
-                是一类大规模语言模型。
-              </p>
-            </article>
-
-            <article class="concept-copy">
-              <div class="definition-grid">
-                <div class="definition">
-                  <span class="number-badge">A</span>
-                  <div>
-                    <strong>人工智能</strong>
-                    <p>让机器完成通常需要人类智能的任务。</p>
-                  </div>
-                </div>
-                <div class="definition">
-                  <span class="number-badge">M</span>
-                  <div>
-                    <strong>机器学习</strong>
-                    <p>不逐条写规则，而是从数据中学习规律。</p>
-                  </div>
-                </div>
-                <div class="definition">
-                  <span class="number-badge">D</span>
-                  <div>
-                    <strong>深度学习</strong>
-                    <p>用多层神经网络学习复杂表示与特征。</p>
-                  </div>
-                </div>
-                <div class="definition">
-                  <span class="number-badge">G</span>
-                  <div>
-                    <strong>生成式 AI</strong>
-                    <p>根据输入生成新的文字、图像、音频或代码。</p>
-                  </div>
-                </div>
-              </div>
-              <div class="memory-note">
-                <span>记忆线</span>
-                <strong>AI ≠ 机器学习；会生成 ≠ 真正理解。</strong>
-              </div>
-            </article>
-          </div>
-
-          <div class="subsection-title">
-            <span>01 / 核心流程</span>
-            <h3>一个模型怎样学会判断？</h3>
-          </div>
-          <div class="pipeline" aria-label="机器学习流程">
-            <div class="pipeline-step">
-              <span class="step-number">01</span>
-              <strong>数据</strong>
-              <small>样本与标签</small>
-            </div>
-            <span class="pipeline-line"></span>
-            <div class="pipeline-step">
-              <span class="step-number">02</span>
-              <strong>特征</strong>
-              <small>有效输入</small>
-            </div>
-            <span class="pipeline-line"></span>
-            <div class="pipeline-step">
-              <span class="step-number">03</span>
-              <strong>训练</strong>
-              <small>缩小误差</small>
-            </div>
-            <span class="pipeline-line"></span>
-            <div class="pipeline-step">
-              <span class="step-number">04</span>
-              <strong>评估</strong>
-              <small>测试泛化</small>
-            </div>
-            <span class="pipeline-line"></span>
-            <div class="pipeline-step">
-              <span class="step-number">05</span>
-              <strong>推理</strong>
-              <small>处理新输入</small>
-            </div>
-          </div>
-
-          <div class="two-column">
-            <article class="info-card formula-card">
-              <div class="card-kicker">核心公式</div>
-              <h3>从预测到学习</h3>
-              <div class="formula">
-                <span>ŷ = w₁x₁ + w₂x₂ + … + b</span>
-                <small>输入 × 权重 + 偏置 = 预测</small>
-              </div>
-              <div class="formula">
-                <span>w ← w − η ∂L/∂w</span>
-                <small>沿误差下降方向，小步调整参数</small>
-              </div>
-              <p>
-                <strong>损失函数</strong>衡量预测错得多远；<strong>梯度下降</strong
-                >决定参数往哪个方向调整。
-              </p>
-            </article>
-
-            <article class="info-card">
-              <div class="card-kicker">学习方式</div>
-              <h3>看数据，选方法</h3>
-              <div class="method-list">
-                <div>
-                  <span class="method-tag blue">监督</span>
-                  <p><strong>有标签。</strong>分类邮件、预测房价。</p>
-                </div>
-                <div>
-                  <span class="method-tag green">无监督</span>
-                  <p><strong>无人工标签。</strong>聚类用户、发现异常。</p>
-                </div>
-                <div>
-                  <span class="method-tag amber">强化</span>
-                  <p><strong>通过奖励学习策略。</strong>游戏、控制。</p>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="subsection-title">
-            <span>02 / 模型评估</span>
-            <h3>“学过”与“学懂”是两件事</h3>
-          </div>
-          <div class="comparison-grid">
-            <article class="comparison-card underfit">
-              <span class="comparison-status">UNDERFIT</span>
-              <h3>欠拟合</h3>
-              <p>训练集和测试集都表现差。模型太简单，或信息不足。</p>
-              <div class="comparison-bar">
-                <span style="width: 38%"></span>
-              </div>
-              <small>改进：增强特征、模型或训练过程</small>
-            </article>
-            <article class="comparison-card fit">
-              <span class="comparison-status">GOOD FIT</span>
-              <h3>合适拟合</h3>
-              <p>训练与测试表现都较好，面对新数据也稳定。</p>
-              <div class="comparison-bar">
-                <span style="width: 82%"></span>
-              </div>
-              <small>目标：获得良好的泛化能力</small>
-            </article>
-            <article class="comparison-card overfit">
-              <span class="comparison-status">OVERFIT</span>
-              <h3>过拟合</h3>
-              <p>训练集表现很好，测试集明显变差。模型记住了样本。</p>
-              <div class="comparison-bar">
-                <span style="width: 96%"></span>
-              </div>
-              <small>改进：更多有效数据、正则化、早停</small>
-            </article>
-          </div>
-
-          <div class="metric-strip">
-            <div>
-              <span>准确率</span>
-              <p>预测正确的总体比例</p>
-            </div>
-            <div>
-              <span>精确率</span>
-              <p>判为正例的当中，真的有多少</p>
-            </div>
-            <div>
-              <span>召回率</span>
-              <p>真正的正例中有多少被找到</p>
-            </div>
-            <div>
-              <span>F1</span>
-              <p>精确率与召回率的综合</p>
-            </div>
-          </div>
-
-          <div class="subsection-title">
-            <span>03 / 大语言模型</span>
-            <h3>一次回答是怎样生成的？</h3>
-          </div>
-          <div class="llm-flow">
-            <div class="llm-item">
-              <span>PROMPT</span>
-              <strong>上下文</strong>
-              <small>角色、任务、材料、约束</small>
-            </div>
-            <div class="llm-arrow">→</div>
-            <div class="llm-item emphasis">
-              <span>TOKEN</span>
-              <strong>逐项预测</strong>
-              <small>根据前文预测下一个 token</small>
-            </div>
-            <div class="llm-arrow">→</div>
-            <div class="llm-item">
-              <span>OUTPUT</span>
-              <strong>形成回答</strong>
-              <small>流畅不保证事实正确</small>
-            </div>
-          </div>
-
-          <div class="prompt-card">
-            <div class="prompt-head">
-              <span>提示词模板</span>
-              <button class="copy-button" type="button" data-copy-target="prompt-template">
-                复制
-              </button>
-            </div>
-            <pre id="prompt-template"><code>角色：你是一名严谨的课程助教。
-任务：把输入材料整理成初学者笔记。
-输入：&lt;粘贴课程材料&gt;
-约束：保留关键公式；用表格对比；不要编造未提供的数据。
-输出：核心概念 + 例子 + 易错点 + 3 道自测题。</code></pre>
-          </div>
-
-          <a class="chapter-link" href="01-人工智能基础.md">
-            <span>阅读本章完整 Markdown</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </section>
-
-        <section class="section-block section-anchor" id="api">
-          <div class="section-heading module-heading">
-            <div>
-              <div class="eyebrow">第 2 课（上）· 2026-11-30 · DEEPSEEK API</div>
-              <h2>让程序调用大模型</h2>
-            </div>
-            <p class="chapter-goal">
-              <span>本章抓手</span>
-              把密钥放在正确位置，让一次请求形成“发送—鉴权—生成—解析”的闭环。
-            </p>
-          </div>
-
-          <div class="correction-banner">
-            <div class="correction-icon" aria-hidden="true">≠</div>
-            <div>
-              <span class="correction-label">概念校正</span>
-              <h3>DeepSeek API Key 不能直接登录 ChatGPT</h3>
-              <p>
-                ChatGPT 是面向用户的聊天产品；DeepSeek API Key
-                是让程序调用 DeepSeek 模型的开发者凭证。两者的“兼容”发生在接口格式，而不是账号登录。
-              </p>
-            </div>
-          </div>
-
-          <div class="api-compare">
-            <article class="api-card">
-              <span class="api-symbol chat-symbol">C</span>
-              <div>
-                <span class="api-label">聊天产品</span>
-                <h3>ChatGPT 网页 / 应用</h3>
-                <p>账户登录后，在界面中与模型对话。面向普通用户。</p>
-                <code>账户会话</code>
-              </div>
-            </article>
-            <div class="api-versus">VS</div>
-            <article class="api-card accent">
-              <span class="api-symbol api-symbol-code">&lt;/&gt;</span>
-              <div>
-                <span class="api-label">开发者接口</span>
-                <h3>DeepSeek API</h3>
-                <p>程序在请求头中携带 API Key，请求模型生成内容。</p>
-                <code>Bearer API Key</code>
-              </div>
-            </article>
-          </div>
-
-          <div class="subsection-title">
-            <span>01 / 调用闭环</span>
-            <h3>四步完成第一次请求</h3>
-          </div>
-          <div class="api-steps">
-            <article class="api-step">
-              <span class="api-step-number">01</span>
-              <div class="api-step-icon">KEY</div>
-              <h3>创建密钥</h3>
-              <p>创建用途明确的 Key，例如 `course-notes-local`。</p>
-            </article>
-            <article class="api-step">
-              <span class="api-step-number">02</span>
-              <div class="api-step-icon">ENV</div>
-              <h3>保存环境变量</h3>
-              <p>放入本地 `.env`，并确保它被 `.gitignore` 排除。</p>
-            </article>
-            <article class="api-step">
-              <span class="api-step-number">03</span>
-              <div class="api-step-icon">API</div>
-              <h3>发送请求</h3>
-              <p>配置 DeepSeek 的 `base_url`、模型名和消息。</p>
-            </article>
-            <article class="api-step">
-              <span class="api-step-number">04</span>
-              <div class="api-step-icon">OUT</div>
-              <h3>解析回答</h3>
-              <p>读取响应文本，并处理网络、状态码和格式错误。</p>
-            </article>
-          </div>
-
-          <div class="code-showcase">
-            <div class="code-copy">
-              <div class="card-kicker">最小可运行思路</div>
-              <h3>接口兼容，但服务地址不同</h3>
-              <p>
-                使用 OpenAI SDK 的调用写法，把地址改为 DeepSeek。真实密钥从环境变量读取，省略在代码之外。
-              </p>
-              <div class="request-parts">
-                <span><strong>base_url</strong> 服务入口</span>
-                <span><strong>model</strong> 模型名称</span>
-                <span><strong>messages</strong> 对话内容</span>
-              </div>
-              <a class="text-link" href="examples/deepseek_chat.py"
-                >打开可运行 Python 示例 →</a
-              >
-            </div>
-            <div class="code-window">
-              <div class="code-toolbar">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                <span>deepseek_chat.py</span>
-                <button class="copy-button on-dark" type="button" data-copy-target="api-code">
-                  复制
-                </button>
-              </div>
-              <pre id="api-code"><code><span class="code-keyword">import</span> os
-<span class="code-keyword">from</span> openai <span class="code-keyword">import</span> OpenAI
-
-client = OpenAI(
-    api_key=os.getenv(<span class="code-string">"DEEPSEEK_API_KEY"</span>),
-    base_url=<span class="code-string">"https://api.deepseek.com"</span>,
-)
-
-response = client.chat.completions.create(
-    model=<span class="code-string">"deepseek-flash"</span>,
-    messages=[
-        {<span class="code-string">"role"</span>: <span class="code-string">"system"</span>,
-         <span class="code-string">"content"</span>: <span class="code-string">"你是课程助教。"</span>},
-        {<span class="code-string">"role"</span>: <span class="code-string">"user"</span>,
-         <span class="code-string">"content"</span>: <span class="code-string">"解释什么是人工智能。"</span>},
-    ],
-)
-<span class="code-builtin">print</span>(response.choices[<span class="code-number">0</span>].message.content)</code></pre>
-            </div>
-          </div>
-
-          <div class="two-column api-lower">
-            <article class="info-card">
-              <div class="card-kicker">状态码地图</div>
-              <h3>先看数字，再查原因</h3>
-              <div class="status-list">
-                <div><code>401</code><span>Key 缺失、错误或失效</span></div>
-                <div><code>402</code><span>余额或计费状态异常</span></div>
-                <div><code>429</code><span>请求频率或并发过高</span></div>
-                <div><code>5xx</code><span>服务端临时异常</span></div>
-              </div>
-            </article>
-            <article class="safety-card">
-              <div class="safety-head">
-                <span class="shield" aria-hidden="true">✓</span>
-                <div>
-                  <span class="card-kicker">SECRET HYGIENE</span>
-                  <h3>密钥安全底线</h3>
-                </div>
-              </div>
-              <ul class="check-list">
-                <li>真实密钥只放 `.env` 或密钥管理系统</li>
-                <li>前端、截图、README 都不能出现密钥</li>
-                <li>泄露后立即撤销并重新生成</li>
-                <li>使用独立 Key 并设置额度提醒</li>
-              </ul>
-            </article>
-          </div>
-
-          <a class="chapter-link" href="02-DeepSeek-API.md">
-            <span>阅读本章完整 Markdown</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </section>
-
-        <section class="section-block section-anchor" id="github">
-          <div class="section-heading module-heading">
-            <div>
-              <div class="eyebrow">第 2 课（下）· 2026-11-30 · GITHUB</div>
-              <h2>用网页完成项目协作</h2>
-            </div>
-            <p class="chapter-goal">
-              <span>本章抓手</span>
-              把文件、修改、问题与审查变成一条可追踪的协作链。
-            </p>
-          </div>
-
-          <div class="git-definition">
-            <article>
-              <span class="git-word">Git</span>
-              <h3>版本时间机器</h3>
-              <p>记录每一次修改，可查看差异、追踪历史、必要时恢复。</p>
-            </article>
-            <span class="git-plus">+</span>
-            <article>
-              <span class="git-word">GitHub</span>
-              <h3>云端协作平台</h3>
-              <p>托管仓库，让项目可展示、可讨论、可审查、可多人协作。</p>
-            </article>
-          </div>
-
-          <div class="subsection-title">
-            <span>01 / 协作流程</span>
-            <h3>一次完整修改留下什么？</h3>
-          </div>
-          <div class="git-timeline">
-            <article>
-              <span class="timeline-dot"></span>
-              <div class="timeline-content">
-                <span class="timeline-tag">IDEA</span>
-                <h3>Issue</h3>
-                <p>记录待办、错误或建议。把模糊想法变成可完成的任务。</p>
-              </div>
-            </article>
-            <article>
-              <span class="timeline-dot"></span>
-              <div class="timeline-content">
-                <span class="timeline-tag">WORKSPACE</span>
-                <h3>Branch</h3>
-                <p>从主分支分出独立空间，避免未完成的修改影响稳定内容。</p>
-              </div>
-            </article>
-            <article>
-              <span class="timeline-dot"></span>
-              <div class="timeline-content">
-                <span class="timeline-tag">SNAPSHOT</span>
-                <h3>Commit</h3>
-                <p>提交一次带说明的修改快照，让未来的自己看得懂改了什么。</p>
-              </div>
-            </article>
-            <article>
-              <span class="timeline-dot"></span>
-              <div class="timeline-content">
-                <span class="timeline-tag">REVIEW</span>
-                <h3>Pull Request</h3>
-                <p>发起合并请求，检查文件差异，必要时讨论后再合并。</p>
-              </div>
-            </article>
-            <article>
-              <span class="timeline-dot final"></span>
-              <div class="timeline-content">
-                <span class="timeline-tag">RESULT</span>
-                <h3>Merge</h3>
-                <p>把确认无误的内容并入主线，并关闭相关 Issue。</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="subsection-title">
-            <span>02 / 概念边界</span>
-            <h3>最容易混淆的四组操作</h3>
-          </div>
-          <div class="git-glossary">
-            <article>
-              <span>Repository</span>
-              <h3>仓库</h3>
-              <p>项目文件以及它们的全部版本历史。</p>
-            </article>
-            <article>
-              <span>Fork</span>
-              <h3>复刻</h3>
-              <p>在自己的账号下创建别人仓库的副本，修改不会自动写回原项目。</p>
-            </article>
-            <article>
-              <span>Clone</span>
-              <h3>克隆</h3>
-              <p>把远程仓库完整复制到本地电脑，包含历史版本。</p>
-            </article>
-            <article>
-              <span>Star</span>
-              <h3>收藏</h3>
-              <p>表示关注或收藏，不会生成自己的可修改副本。</p>
-            </article>
-          </div>
-
-          <div class="commit-practice">
-            <div>
-              <div class="card-kicker">提交说明练习</div>
-              <h3>让一行文字说清一次修改</h3>
-              <p>推荐格式：“动作 + 具体对象 + 目的或结果”。</p>
-            </div>
-            <div class="commit-examples">
-              <div class="commit-good">
-                <span>✓ 清晰</span>
-                <code>补充 API 401 错误的排查步骤</code>
-                <code>修正 README 中的课程目录链接</code>
-              </div>
-              <div class="commit-bad">
-                <span>× 含糊</span>
-                <code>update</code>
-                <code>改了一点 / 最终版</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="repo-structure">
-            <div class="repo-copy">
-              <div class="card-kicker">推荐结构</div>
-              <h3>笔记仓库应当易找、易读、易维护</h3>
-              <p>每章独立成文件，README 作为总入口，代码与资料分目录保存，密钥文件不进入仓库。</p>
-            </div>
-            <pre class="repo-tree"><code>ai-course-notes/
-├── README.md
-├── 01-人工智能基础.md
-├── 02-DeepSeek-API.md
-├── 03-GitHub-网页协作.md
-├── 04-Skills与Agent.md
-├── 05-复习速查.md
-├── examples/
-│   ├── deepseek_chat.py
-│   └── requirements.txt
-├── .env.example
-└── .gitignore</code></pre>
-          </div>
-
-          <a class="chapter-link" href="03-GitHub-网页协作.md">
-            <span>阅读本章完整 Markdown</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </section>
-
-        <section class="section-block section-anchor" id="skills">
-          <div class="section-heading module-heading">
-            <div>
-              <div class="eyebrow">第 3 课 · 2026-12-07 · AGENT SKILLS</div>
-              <h2>把专业流程交给 Agent</h2>
-            </div>
-            <p class="chapter-goal">
-              <span>本章抓手</span>
-              Agent 先匹配 Skill 描述，再加载 `SKILL.md` 和所需资源，最后在既有权限内调用工具并验证结果。
-            </p>
-          </div>
-
-          <div class="correction-banner skill-banner">
-            <div class="correction-icon" aria-hidden="true">✦</div>
-            <div>
-              <span class="correction-label">一句话理解</span>
-              <h3>Skill 是 Agent 的专业操作手册</h3>
-              <p>
-                Skill 把任务说明、执行步骤和可选脚本、参考资料封装成可复用目录。它提供“怎样做”，Tool 和 MCP
-                提供“能做什么”，Agent 负责判断何时使用并执行完整流程。
-              </p>
-            </div>
-          </div>
-
-          <div class="subsection-title">
-            <span>01 / 调用原理</span>
-            <h3>从一句任务到一次可验证的执行</h3>
-          </div>
-          <div class="api-steps skill-flow">
-            <article class="api-step">
-              <span class="api-step-number">01</span>
-              <div class="api-step-icon">TASK</div>
-              <h3>理解交付物</h3>
-              <p>识别要生成 PDF、修改网页、审查 PR，还是排查 CI。</p>
-            </article>
-            <article class="api-step">
-              <span class="api-step-number">02</span>
-              <div class="api-step-icon">MATCH</div>
-              <h3>匹配 Skill</h3>
-              <p>根据 Skill 名称和描述判断是否触发，也支持用户显式点名。</p>
-            </article>
-            <article class="api-step">
-              <span class="api-step-number">03</span>
-              <div class="api-step-icon">LOAD</div>
-              <h3>按需加载</h3>
-              <p>读取 `SKILL.md`，需要时再打开引用文件或运行脚本。</p>
-            </article>
-            <article class="api-step">
-              <span class="api-step-number">04</span>
-              <div class="api-step-icon">CHECK</div>
-              <h3>执行并验证</h3>
-              <p>调用工具完成动作，通过测试、截图或渲染结果确认交付。</p>
-            </article>
-          </div>
-
-          <div class="two-column skill-boundaries">
-            <article class="info-card">
-              <div class="card-kicker">概念边界</div>
-              <h3>五个词，各管一层</h3>
-              <div class="method-list">
-                <div>
-                  <span class="method-tag blue">Prompt</span>
-                  <p><strong>本次目标。</strong>说明任务、材料、约束与输出格式。</p>
-                </div>
-                <div>
-                  <span class="method-tag green">Skill</span>
-                  <p><strong>专业流程。</strong>规定某类任务应采用的方法和检查标准。</p>
-                </div>
-                <div>
-                  <span class="method-tag amber">Tool / MCP</span>
-                  <p><strong>执行通道。</strong>提供文件、浏览器、数据库或外部服务能力。</p>
-                </div>
-                <div>
-                  <span class="method-tag blue">Agent</span>
-                  <p><strong>决策与执行者。</strong>规划步骤、选择工具、读取结果并继续行动。</p>
-                </div>
-              </div>
-            </article>
-
-            <article class="safety-card">
-              <div class="safety-head">
-                <span class="shield" aria-hidden="true">✓</span>
-                <div>
-                  <span class="card-kicker">TRUST BOUNDARY</span>
-                  <h3>第三方 Skill 使用底线</h3>
-                </div>
-              </div>
-              <ul class="check-list">
-                <li>先阅读 `SKILL.md`、脚本和依赖</li>
-                <li>确认不会读取或上传不必要的隐私数据</li>
-                <li>只授予完成任务所需的最小权限</li>
-                <li>先用测试样例验证，再用于正式任务</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="subsection-title">
-            <span>02 / 常用清单</span>
-            <h3>按用途查找 Skill</h3>
-          </div>
-          <div class="skill-catalog">
-            <article class="skill-group">
-              <span class="summary-label">DOCUMENTS</span>
-              <h3>文档与办公</h3>
-              <div class="skill-links">
-                <a href="https://github.com/anthropics/skills/tree/main/skills/pdf" target="_blank" rel="noreferrer"><strong>PDF</strong><small>读取、拆分、合并与 OCR</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/docx" target="_blank" rel="noreferrer"><strong>DOCX</strong><small>创建与编辑 Word 文档</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/pptx" target="_blank" rel="noreferrer"><strong>PPTX</strong><small>创建与解析演示文稿</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/xlsx" target="_blank" rel="noreferrer"><strong>XLSX</strong><small>处理表格、公式与图表</small></a>
-                <a href="https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook" target="_blank" rel="noreferrer"><strong>Jupyter Notebook</strong><small>组织可复现的数据分析</small></a>
-              </div>
-            </article>
-
-            <article class="skill-group">
-              <span class="summary-label">DEVELOPMENT</span>
-              <h3>开发、测试与协作</h3>
-              <div class="skill-links">
-                <a href="https://github.com/openai/skills/tree/main/skills/.system/skill-creator" target="_blank" rel="noreferrer"><strong>Skill Creator</strong><small>创建与优化 Skill</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder" target="_blank" rel="noreferrer"><strong>MCP Builder</strong><small>实现外部工具连接</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing" target="_blank" rel="noreferrer"><strong>WebApp Testing</strong><small>检查网页交互与控制台</small></a>
-                <a href="https://github.com/openai/skills/tree/main/skills/.curated/playwright" target="_blank" rel="noreferrer"><strong>Playwright</strong><small>浏览器自动化与复现</small></a>
-                <a href="https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci" target="_blank" rel="noreferrer"><strong>GH Fix CI</strong><small>排查 GitHub Actions</small></a>
-                <a href="https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments" target="_blank" rel="noreferrer"><strong>GH Address Comments</strong><small>处理 PR 审查意见</small></a>
-              </div>
-            </article>
-
-            <article class="skill-group">
-              <span class="summary-label">CREATIVE</span>
-              <h3>视觉、网页与内容创作</h3>
-              <div class="skill-links">
-                <a href="https://github.com/openai/skills/tree/main/skills/.system/imagegen" target="_blank" rel="noreferrer"><strong>Image Generation</strong><small>生成与编辑位图素材</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/canvas-design" target="_blank" rel="noreferrer"><strong>Canvas Design</strong><small>海报与静态视觉设计</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noreferrer"><strong>Frontend Design</strong><small>建立界面视觉方向</small></a>
-                <a href="https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder" target="_blank" rel="noreferrer"><strong>Web Artifacts Builder</strong><small>构建复杂交互网页</small></a>
-              </div>
-            </article>
-
-            <article class="skill-group">
-              <span class="summary-label">AGENT</span>
-              <h3>Agent 使用与扩展</h3>
-              <div class="skill-links">
-                <a href="https://github.com/openai/skills/tree/main/skills/.system/openai-docs" target="_blank" rel="noreferrer"><strong>OpenAI Docs</strong><small>核对官方产品与 API 行为</small></a>
-                <a href="https://github.com/openai/skills/tree/main/skills/.system/skill-installer" target="_blank" rel="noreferrer"><strong>Skill Installer</strong><small>安装与检查 Skill</small></a>
-                <a href="https://github.com/openai/skills/tree/main/skills/.system/plugin-creator" target="_blank" rel="noreferrer"><strong>Plugin Creator</strong><small>组织可复用能力包</small></a>
-              </div>
-            </article>
-          </div>
-
-          <div class="prompt-card skill-prompt">
-            <div class="prompt-head">
-              <span>最小 SKILL.md 模板</span>
-              <button class="copy-button" type="button" data-copy-target="skill-template">
-                复制
-              </button>
-            </div>
-            <pre id="skill-template"><code>---
-name: course-note-review
-description: 检查课程 Markdown 的日期、标题层级、链接和术语一致性。用户要求审查或整理课程笔记时使用。
----
-
-# Course Note Review
-
-1. 检查每一课的授课日期。
-2. 检查标题编号是否连续。
-3. 验证链接和本地文件路径。
-4. 汇总问题，保留已有的有效内容。</code></pre>
-          </div>
-
-          <a class="chapter-link" href="04-Skills与Agent.md">
-            <span>阅读第 3 课完整 Markdown</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </section>
-
-        <section class="section-block section-anchor" id="review">
-          <div class="section-heading module-heading">
-            <div>
-              <div class="eyebrow">MODULE 05 · RECAP</div>
-              <h2>复习、自测与行动</h2>
-            </div>
-            <p class="chapter-goal">
-              <span>本章抓手</span>
-              不追求“看过”，而是确认自己能解释、能操作、能排查。
-            </p>
-          </div>
-
-          <div class="quick-recall">
-            <article>
-              <span>01</span>
-              <h3>一条知识链</h3>
-              <p>数据 → 特征 → 模型 → 训练 → 评估 → 推理</p>
-            </article>
-            <article>
-              <span>02</span>
-              <h3>一条接口链</h3>
-              <p>创建 Key → 环境变量 → 发起请求 → 解析回答</p>
-            </article>
-            <article>
-              <span>03</span>
-              <h3>一条协作链</h3>
-              <p>Issue → Branch → Commit → PR → Merge</p>
-            </article>
-            <article>
-              <span>04</span>
-              <h3>一条 Skill 链</h3>
-              <p>Match → Load → Act → Verify</p>
-            </article>
-          </div>
-
-          <div class="quiz-grid">
-            <details class="quiz-card">
-              <summary>
-                <span>Q1</span>
-                过拟合的典型表现是什么？
-                <i aria-hidden="true">+</i>
-              </summary>
-              <p>
-                训练集表现很好，但测试集或新数据表现明显变差，说明模型过度记住了训练样本。
-              </p>
-            </details>
-            <details class="quiz-card">
-              <summary>
-                <span>Q2</span>
-                DeepSeek Key 能登录 ChatGPT 吗？
-                <i aria-hidden="true">+</i>
-              </summary>
-              <p>
-                不能。它是 DeepSeek API 的开发者凭证。API 格式兼容不等于共享账号权限。
-              </p>
-            </details>
-            <details class="quiz-card">
-              <summary>
-                <span>Q3</span>
-                为什么代码要从环境变量读 Key？
-                <i aria-hidden="true">+</i>
-              </summary>
-              <p>
-                这样源代码本身不含秘密，更容易安全分享和提交版本管理，泄露范围也更可控。
-              </p>
-            </details>
-            <details class="quiz-card">
-              <summary>
-                <span>Q4</span>
-                Commit 和 Pull Request 有什么区别？
-                <i aria-hidden="true">+</i>
-              </summary>
-              <p>
-                Commit 是一次修改快照；Pull Request 是请求审查并把分支修改合并到目标分支。
-              </p>
-            </details>
-            <details class="quiz-card">
-              <summary>
-                <span>Q5</span>
-                Skill 和 Tool 有什么区别？
-                <i aria-hidden="true">+</i>
-              </summary>
-              <p>
-                Skill 提供完成一类任务的方法和检查流程；Tool 提供实际执行动作、访问外部系统或数据的能力。
-              </p>
-            </details>
-          </div>
-
-          <div class="practice-board">
-            <div class="practice-heading">
-              <div>
-                <div class="eyebrow light">NEXT ACTION</div>
-                <h2>完成你的第一个最小闭环</h2>
-                <p>勾选进度会自动保存在当前浏览器中。</p>
-              </div>
-              <div class="progress-count">
-                <strong id="task-count">0 / 11</strong>
-                <span>已完成</span>
-              </div>
-            </div>
-
-            <div class="task-list">
-              <label class="task-item">
-                <input type="checkbox" data-task="concept-map" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>解释 AI 核心流程</strong>
-                  <small>数据、特征、模型、训练、评估、推理</small>
-                </span>
-                <span class="task-module">基础</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="overfit" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>区分欠拟合与过拟合</strong>
-                  <small>能说出表现与处理方向</small>
-                </span>
-                <span class="task-module">基础</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="prompt" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>写出结构化提示词</strong>
-                  <small>角色、任务、材料、约束、格式</small>
-                </span>
-                <span class="task-module">基础</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="api-key" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>安全保存 API Key</strong>
-                  <small>只存放在本地 `.env`</small>
-                </span>
-                <span class="task-module">API</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="api-call" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>完成一次 API 请求</strong>
-                  <small>成功打印模型回答</small>
-                </span>
-                <span class="task-module">API</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="api-error" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>排查一次接口错误</strong>
-                  <small>不在日志中暴露真实密钥</small>
-                </span>
-                <span class="task-module">API</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="repo" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>创建笔记仓库</strong>
-                  <small>配置 README 与文件目录</small>
-                </span>
-                <span class="task-module">GitHub</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="issue" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>创建一条 Issue</strong>
-                  <small>写清背景、任务与完成标准</small>
-                </span>
-                <span class="task-module">GitHub</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="pr" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>完成一次 Pull Request</strong>
-                  <small>检查差异并合并修改</small>
-                </span>
-                <span class="task-module">GitHub</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="skill-boundary" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>区分 Skill 与 Tool</strong>
-                  <small>能说明流程与权限的边界</small>
-                </span>
-                <span class="task-module">Skills</span>
-              </label>
-              <label class="task-item">
-                <input type="checkbox" data-task="skill-create" />
-                <span class="custom-check"></span>
-                <span class="task-copy">
-                  <strong>创建一个最小 Skill</strong>
-                  <small>包含 name、description 与工作步骤</small>
-                </span>
-                <span class="task-module">Skills</span>
-              </label>
-            </div>
-
-            <div class="practice-footer">
-              <a class="primary-button light-button" href="学习进度清单.md">
-                打开完整进度清单
-              </a>
-              <span>建议每周复盘一次，不追求一次学完。</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="source-section">
+        <section class="reader-end">
           <div>
-            <div class="eyebrow">OFFICIAL REFERENCES</div>
-            <h2>继续查证</h2>
-            <p>产品名称、界面和模型会更新，实践前以官方说明为准。</p>
+            <div class="eyebrow">END OF NOTES</div>
+            <h2>已经读完全部课程</h2>
+            <p>可继续回到任意章节复习，或下载 PDF、查看仓库源文件。</p>
           </div>
-          <div class="source-links">
-            <a href="https://api-docs.deepseek.com/zh-cn/" target="_blank" rel="noreferrer">
-              <span>DeepSeek API 文档</span>
-              <small>首次调用与兼容接口</small>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <a
-              href="https://docs.github.com/zh/get-started/onboarding/getting-started-with-your-github-account"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>GitHub 帐户入门</span>
-              <small>账户、仓库与协作基础</small>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <a
-              href="https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>GitHub Pull Request</span>
-              <small>修改、审查与合并</small>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <a href="https://developers.openai.com/codex/skills" target="_blank" rel="noreferrer">
-              <span>Codex Skills</span>
-              <small>发现、创建与使用 Skill</small>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <a href="https://agentskills.io" target="_blank" rel="noreferrer">
-              <span>Agent Skills 标准</span>
-              <small>目录结构与开放规范</small>
-              <i aria-hidden="true">↗</i>
-            </a>
+          <div class="reader-end-actions">
+            <a class="primary-button" href="#overview">回到顶部 ↑</a>
+            <a class="ghost-button" href="人工智能课程笔记.pdf">下载 PDF</a>
           </div>
         </section>
       </main>
 
       <footer>
-        <span>AI 学习手册 · 课程笔记</span>
-        <span>整理于 2026-12-13</span>
+        <span>人工智能课程笔记 · 单页完整版</span>
+        <span>最后整理：2026-12-13</span>
         <a href="#overview">回到顶部 ↑</a>
       </footer>
     </div>
 
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+    <script src="assets/katex/katex.min.js"></script>
+    <script src="assets/marked.umd.js"></script>
     <script src="assets/app.js"></script>
+    <script src="assets/reader.js"></script>
   </body>
 </html>
