@@ -16,6 +16,8 @@
   --green-soft: #e9f8f2;
   --amber: #d68a1f;
   --amber-soft: #fff6e5;
+  --violet: #7b61ff;
+  --violet-soft: #f1edff;
   --red: #d94d5c;
   --red-soft: #fff0f2;
   --shadow-sm: 0 10px 30px rgba(21, 33, 59, 0.06);
@@ -44,6 +46,7 @@
   --blue-soft: #1b2748;
   --green-soft: #152a26;
   --amber-soft: #302616;
+  --violet-soft: #241f42;
   --red-soft: #311b23;
   --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.18);
   --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.28);
@@ -703,7 +706,7 @@ main {
 
 .path-visual {
   display: grid;
-  grid-template-columns: 1fr auto 1fr auto 1fr;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
   gap: 14px;
   align-items: center;
 }
@@ -765,6 +768,11 @@ main {
   background: var(--amber-soft);
 }
 
+.path-skills .path-icon {
+  color: var(--violet);
+  background: var(--violet-soft);
+}
+
 .path-card strong {
   font-size: 18px;
 }
@@ -782,7 +790,7 @@ main {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
   margin-top: 18px;
 }
@@ -1966,8 +1974,88 @@ main {
 
 .quick-recall {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 13px;
+}
+
+.skill-banner {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--violet-soft) 92%, transparent), var(--paper));
+  border-color: color-mix(in srgb, var(--violet) 24%, var(--line));
+}
+
+.skill-banner .correction-icon,
+.skill-banner .correction-label {
+  color: var(--violet);
+}
+
+.skill-flow {
+  margin-bottom: 18px;
+}
+
+.skill-flow .api-step-icon {
+  color: var(--violet);
+  background: var(--violet-soft);
+}
+
+.skill-boundaries {
+  margin-top: 18px;
+}
+
+.skill-catalog {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.skill-group {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.skill-group h3 {
+  margin: 8px 0 16px;
+  font-size: 18px;
+}
+
+.skill-links {
+  display: grid;
+  gap: 8px;
+}
+
+.skill-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  background: var(--canvas);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.skill-links a:hover {
+  border-color: color-mix(in srgb, var(--violet) 38%, var(--line));
+  transform: translateX(3px);
+}
+
+.skill-links strong {
+  font-size: 12px;
+}
+
+.skill-links small {
+  color: var(--ink-faint);
+  font-size: 9px;
+  text-align: right;
+}
+
+.skill-prompt {
+  margin-top: 18px;
 }
 
 .quick-recall article {
@@ -2340,6 +2428,19 @@ footer a {
     grid-template-columns: 1fr 1fr;
   }
 
+  .path-visual {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .path-arrow {
+    display: none;
+  }
+
+  .overview-grid,
+  .quick-recall {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .git-timeline {
     grid-template-columns: 1fr;
     gap: 0;
@@ -2456,7 +2557,8 @@ footer a {
 
   .overview-grid,
   .comparison-grid,
-  .quick-recall {
+  .quick-recall,
+  .skill-catalog {
     grid-template-columns: 1fr;
   }
 
@@ -2669,6 +2771,7 @@ footer a {
   .api-step,
   .git-glossary article,
   .quick-recall article,
+  .skill-group,
   .quiz-card {
     box-shadow: none;
     break-inside: avoid;

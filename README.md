@@ -1,10 +1,12 @@
 # 人工智能课程学习笔记
 
-> 版本：1.0  
-> 整理日期：2026-12-07  
-> 内容范围：人工智能基础、DeepSeek API、GitHub 网页协作
+> 版本：2.0
+>
+> 整理日期：2026-12-13
+>
+> 内容范围：人工智能基础、DeepSeek API、GitHub 网页协作、Skills 与 Agent
 
-这是一套“概念理解 + 动手实践 + 复习自测”三合一的课程笔记。内容按照真实学习顺序组织：先理解人工智能在解决什么问题，再通过 API 让模型进入自己的程序，最后用 GitHub 管理文件和协作过程。
+这是一套“概念理解 + 动手实践 + 复习自测”三合一的课程笔记。内容按照真实学习顺序组织：先理解人工智能在解决什么问题，再通过 API 让模型进入自己的程序，用 [GitHub](https://github.com/) 管理文件和协作过程，最后通过 [Agent Skills](https://agentskills.io) 把专业任务流程交给 Agent 复用。
 
 ## 学习地图
 
@@ -15,22 +17,26 @@ DeepSeek API
      ↓  让模型可被程序调用
 GitHub
      ↓  保存、展示与协作
+Skills 与 Agent
+     ↓  封装专业流程并扩展能力
 持续实践与复习
 ```
 
-| 模块 | 核心问题 | 学完后应能完成 |
-| --- | --- | --- |
-| 01 人工智能基础 | 机器怎样从数据中得到判断能力？ | 用“数据—模型—训练—评估—推理”解释一个 AI 应用 |
-| 02 DeepSeek API | 程序怎样安全地调用大模型？ | 使用环境变量和 API Key 发出一次对话请求 |
-| 03 GitHub 网页协作 | 文件怎样保存、追踪和多人协作？ | 创建仓库、提交修改、提出 Issue 和 Pull Request |
-| 04 复习速查 | 怎样快速找回重点？ | 完成 10 分钟自测，定位薄弱知识点 |
+| 课程 | 授课日期 | 模块 | 核心问题 | 学完后应能完成 |
+| --- | --- | --- | --- | --- |
+| 第 1 课 | 2026-11-16 | 01 人工智能基础 | 机器怎样从数据中得到判断能力？ | 用“数据—模型—训练—评估—推理”解释一个 AI 应用 |
+| 第 2 课（上） | 2026-11-30 | 02 DeepSeek API | 程序或兼容工具怎样安全地调用大模型？ | 使用环境变量和 API Key 发出一次对话请求 |
+| 第 2 课（下） | 2026-11-30 | 03 GitHub 网页协作 | 文件怎样保存、追踪和多人协作？ | 创建仓库、上传文件、提交修改和发起 Pull Request |
+| 第 3 课 | 2026-12-07 | 04 Skills 与 Agent | Agent 怎样发现、加载并调用专业 Skill？ | 识别 Skill、Tool、MCP 的边界，并选择合适 Skill |
+| 复习 | — | 05 复习速查 | 怎样快速找回重点？ | 完成 10 分钟自测，定位薄弱知识点 |
 
 ## 文件导航
 
 - [01 人工智能基础](01-人工智能基础.md)
 - [02 DeepSeek API](02-DeepSeek-API.md)
 - [03 GitHub 网页协作](03-GitHub-网页协作.md)
-- [04 复习速查](04-复习速查.md)
+- [04 Skills 与 Agent](04-Skills与Agent.md)
+- [05 复习速查](05-复习速查.md)
 - [学习进度清单](学习进度清单.md)
 - [网页阅读版](index.html)
 - [PDF 打印版](人工智能课程笔记.pdf)
@@ -42,38 +48,39 @@ GitHub
 - `.env.example`：环境变量格式示例，不含真实密钥。
 - `.gitignore`：防止 `.env`、缓存等敏感或临时文件进入仓库。
 
-## 学习安排
+## 课程安排
 
-### 第 1 天：建立全局认识
+### 11 月 16 日：建立全局认识
 
 1. 阅读“人工智能基础”。
 2. 用自己的话画出：数据 → 特征 → 模型 → 预测 → 评估。
 3. 区分 AI、机器学习、深度学习、生成式 AI 和 LLM。
 4. 完成章末自测题。
 
-### 第 2 天：完成 API 最小闭环
+### 11 月 30 日：连接模型并建立协作仓库
 
-1. 在 DeepSeek 开放平台创建 API Key。
+1. 在 [DeepSeek 开放平台](https://platform.deepseek.com/)创建 API Key。
 2. 把 Key 放进本地 `.env`，不要粘贴到公开聊天、截图或代码中。
-3. 安装依赖并运行示例，得到一次模型回答。
+3. 在兼容客户端中配置 DeepSeek，或安装依赖并运行示例，得到一次模型回答。
 4. 修改提示词，观察输出变化。
-5. 完成一次错误排查记录。
+5. 在 [GitHub](https://github.com/) 创建仓库、上传笔记并完成一次 Commit。
+6. 完成一次错误排查记录，并检查仓库中没有真实密钥。
 
-### 第 3 天：用 GitHub 展示成果
+### 12 月 7 日：用 Skills 扩展 Agent
 
-1. 创建私有或公开仓库。
-2. 上传本套笔记和一个练习文件。
-3. 使用 README 说明项目。
-4. 创建一条 Issue 记录“下一步要补充什么”。
-5. 在网页中新建分支并提交一次修改，再发起 Pull Request。
+1. 理解 Skill、Prompt、Tool、MCP 和 Agent 的区别。
+2. 查看常用 Skill 的名称、描述和官方入口。
+3. 根据交付物选择 Skill，例如 PDF、文档、网页测试或 Skill 创建。
+4. 创建一个最小自定义 Skill，并检查其触发描述与权限边界。
+5. 用 Issue 记录待改进项，通过分支和 Pull Request 提交修改。
 
 ## 首先纠正一个常见说法
 
-“使用 DeepSeek API Key 登录 ChatGPT”在严格意义上并不成立。ChatGPT 是面向用户的聊天产品，DeepSeek API Key 是调用 DeepSeek 模型的开发者凭证，两者不是同一个账号系统。
+“使用 [DeepSeek](https://platform.deepseek.com/) API Key 登录 [ChatGPT](https://chatgpt.com/)”在严格意义上并不成立。ChatGPT 是面向用户的聊天产品，DeepSeek API Key 是调用 DeepSeek 模型的开发者凭证，两者不是同一个账号系统。
 
 正确理解是：
 
-- DeepSeek API 可以使用与 OpenAI API 兼容的调用格式。
+- DeepSeek API 可以使用与 [OpenAI API](https://platform.openai.com/docs/api-reference) 兼容的调用格式。
 - 在一些支持“自定义 API 地址”的客户端或程序里，可以填写 DeepSeek 的 `base_url` 和 API Key 来调用 DeepSeek 模型。
 - API Key 不会把用户登录到 ChatGPT 网页，也不等同于 ChatGPT 账户。
 
@@ -89,5 +96,9 @@ GitHub
 - [DeepSeek API：首次调用 API](https://api-docs.deepseek.com/zh-cn/)
 - [GitHub 文档：GitHub 帐户入门](https://docs.github.com/zh/get-started/onboarding/getting-started-with-your-github-account)
 - [GitHub 文档：创建仓库](https://docs.github.com/zh/repositories/creating-and-managing-repositories/creating-a-new-repository)
+- [OpenAI Codex Skills 文档](https://developers.openai.com/codex/skills)
+- [Agent Skills 开放标准](https://agentskills.io)
+- [OpenAI Skills Catalog](https://github.com/openai/skills)
+- [Anthropic Agent Skills 示例仓库](https://github.com/anthropics/skills)
 
 > 产品界面、模型名称和价格可能变化。实践前应再次查看官方文档；本笔记把容易变化的细节单独标出，避免死记。

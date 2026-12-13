@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="人工智能课程学习笔记：基础知识、DeepSeek API 与 GitHub 网页协作。"
+      content="人工智能课程学习笔记：基础知识、DeepSeek API、GitHub 网页协作与 Skills。"
     />
     <meta name="theme-color" content="#15213b" />
     <title>AI 学习手册｜课程笔记</title>
@@ -44,8 +44,12 @@
           <span class="nav-number">03</span>
           <span>GitHub 协作</span>
         </a>
-        <a class="nav-link" href="#review">
+        <a class="nav-link" href="#skills">
           <span class="nav-number">04</span>
+          <span>Skills 与 Agent</span>
+        </a>
+        <a class="nav-link" href="#review">
+          <span class="nav-number">05</span>
           <span>复习与自测</span>
         </a>
       </nav>
@@ -60,7 +64,8 @@
 
       <div class="sidebar-links">
         <a href="README.md">打开 README</a>
-        <a href="04-复习速查.md">打开速查表</a>
+        <a href="04-Skills与Agent.md">打开 Skills 笔记</a>
+        <a href="05-复习速查.md">打开速查表</a>
       </div>
     </aside>
 
@@ -112,8 +117,8 @@
                 到调用模型。
               </h1>
               <p class="hero-lead">
-                一套把“知识、工具、协作”串起来的 AI 课程笔记。
-                先建立基础概念，再完成 API 最小闭环，最后用 GitHub 留下可追踪的成长记录。
+                一套把“知识、工具、协作与 Skills”串起来的 AI 课程笔记。
+                先建立基础概念，再完成 API 最小闭环，用 GitHub 留下成长记录，最后让 Agent 通过 Skill 复用专业流程。
               </p>
               <div class="hero-actions">
                 <a class="primary-button" href="#foundations">
@@ -124,7 +129,7 @@
               </div>
             </div>
 
-            <div class="hero-orbit" aria-label="三个学习模块">
+            <div class="hero-orbit" aria-label="三次课程学习主线">
               <div class="orbit-ring ring-one"></div>
               <div class="orbit-ring ring-two"></div>
               <div class="orbit-core">
@@ -141,7 +146,7 @@
               </div>
               <div class="orbit-node node-three">
                 <strong>03</strong>
-                <span>项目协作</span>
+                <span>协作与技能</span>
               </div>
             </div>
           </div>
@@ -149,14 +154,14 @@
           <div class="hero-stats">
             <div class="stat">
               <strong>3</strong>
-              <span>核心模块</span>
+              <span>次课程</span>
             </div>
             <div class="stat">
-              <strong>1</strong>
-              <span>条知识主线</span>
+              <strong>5</strong>
+              <span>个阅读模块</span>
             </div>
             <div class="stat">
-              <strong>9</strong>
+              <strong>11</strong>
               <span>项实践关卡</span>
             </div>
             <div class="stat">
@@ -173,7 +178,7 @@
               <h2>先看全局，再拆细节</h2>
             </div>
             <p>
-              三个模块不是孤立知识，而是一条从“理解”到“调用”再到“沉淀”的学习链。
+              四个技术模块不是孤立知识，而是一条从“理解”到“调用”、“沉淀”再到“扩展”的学习链。
             </p>
           </div>
 
@@ -197,6 +202,13 @@
               <span class="path-icon" aria-hidden="true">↗</span>
               <strong>沉淀协作</strong>
               <small>仓库 · 提交 · 审查</small>
+            </a>
+            <span class="path-arrow" aria-hidden="true">→</span>
+            <a class="path-card path-skills" href="#skills">
+              <span class="path-index">04</span>
+              <span class="path-icon" aria-hidden="true">✦</span>
+              <strong>扩展流程</strong>
+              <small>Skill · Tool · Agent</small>
             </a>
           </div>
 
@@ -225,13 +237,21 @@
               </p>
               <code>Issue → Branch → PR → Merge</code>
             </article>
+            <article class="summary-card">
+              <span class="summary-label">能力封装</span>
+              <h3>Skill 教 Agent 怎样做</h3>
+              <p>
+                Agent 先匹配名称与描述，再加载完整流程和所需资源；Skill 不会绕过工具权限。
+              </p>
+              <code>Match → Load → Act → Verify</code>
+            </article>
           </div>
         </section>
 
         <section class="section-block section-anchor" id="foundations">
           <div class="section-heading module-heading">
             <div>
-              <div class="eyebrow">MODULE 01 · FOUNDATIONS</div>
+              <div class="eyebrow">第 1 课 · 2026-11-16 · FOUNDATIONS</div>
               <h2>人工智能基础</h2>
             </div>
             <p class="chapter-goal">
@@ -474,7 +494,7 @@
         <section class="section-block section-anchor" id="api">
           <div class="section-heading module-heading">
             <div>
-              <div class="eyebrow">MODULE 02 · DEEPSEEK API</div>
+              <div class="eyebrow">第 2 课（上）· 2026-11-30 · DEEPSEEK API</div>
               <h2>让程序调用大模型</h2>
             </div>
             <p class="chapter-goal">
@@ -630,7 +650,7 @@ response = client.chat.completions.create(
         <section class="section-block section-anchor" id="github">
           <div class="section-heading module-heading">
             <div>
-              <div class="eyebrow">MODULE 03 · GITHUB</div>
+              <div class="eyebrow">第 2 课（下）· 2026-11-30 · GITHUB</div>
               <h2>用网页完成项目协作</h2>
             </div>
             <p class="chapter-goal">
@@ -758,7 +778,8 @@ response = client.chat.completions.create(
 ├── 01-人工智能基础.md
 ├── 02-DeepSeek-API.md
 ├── 03-GitHub-网页协作.md
-├── 04-复习速查.md
+├── 04-Skills与Agent.md
+├── 05-复习速查.md
 ├── examples/
 │   ├── deepseek_chat.py
 │   └── requirements.txt
@@ -772,10 +793,184 @@ response = client.chat.completions.create(
           </a>
         </section>
 
+        <section class="section-block section-anchor" id="skills">
+          <div class="section-heading module-heading">
+            <div>
+              <div class="eyebrow">第 3 课 · 2026-12-07 · AGENT SKILLS</div>
+              <h2>把专业流程交给 Agent</h2>
+            </div>
+            <p class="chapter-goal">
+              <span>本章抓手</span>
+              Agent 先匹配 Skill 描述，再加载 `SKILL.md` 和所需资源，最后在既有权限内调用工具并验证结果。
+            </p>
+          </div>
+
+          <div class="correction-banner skill-banner">
+            <div class="correction-icon" aria-hidden="true">✦</div>
+            <div>
+              <span class="correction-label">一句话理解</span>
+              <h3>Skill 是 Agent 的专业操作手册</h3>
+              <p>
+                Skill 把任务说明、执行步骤和可选脚本、参考资料封装成可复用目录。它提供“怎样做”，Tool 和 MCP
+                提供“能做什么”，Agent 负责判断何时使用并执行完整流程。
+              </p>
+            </div>
+          </div>
+
+          <div class="subsection-title">
+            <span>01 / 调用原理</span>
+            <h3>从一句任务到一次可验证的执行</h3>
+          </div>
+          <div class="api-steps skill-flow">
+            <article class="api-step">
+              <span class="api-step-number">01</span>
+              <div class="api-step-icon">TASK</div>
+              <h3>理解交付物</h3>
+              <p>识别要生成 PDF、修改网页、审查 PR，还是排查 CI。</p>
+            </article>
+            <article class="api-step">
+              <span class="api-step-number">02</span>
+              <div class="api-step-icon">MATCH</div>
+              <h3>匹配 Skill</h3>
+              <p>根据 Skill 名称和描述判断是否触发，也支持用户显式点名。</p>
+            </article>
+            <article class="api-step">
+              <span class="api-step-number">03</span>
+              <div class="api-step-icon">LOAD</div>
+              <h3>按需加载</h3>
+              <p>读取 `SKILL.md`，需要时再打开引用文件或运行脚本。</p>
+            </article>
+            <article class="api-step">
+              <span class="api-step-number">04</span>
+              <div class="api-step-icon">CHECK</div>
+              <h3>执行并验证</h3>
+              <p>调用工具完成动作，通过测试、截图或渲染结果确认交付。</p>
+            </article>
+          </div>
+
+          <div class="two-column skill-boundaries">
+            <article class="info-card">
+              <div class="card-kicker">概念边界</div>
+              <h3>五个词，各管一层</h3>
+              <div class="method-list">
+                <div>
+                  <span class="method-tag blue">Prompt</span>
+                  <p><strong>本次目标。</strong>说明任务、材料、约束与输出格式。</p>
+                </div>
+                <div>
+                  <span class="method-tag green">Skill</span>
+                  <p><strong>专业流程。</strong>规定某类任务应采用的方法和检查标准。</p>
+                </div>
+                <div>
+                  <span class="method-tag amber">Tool / MCP</span>
+                  <p><strong>执行通道。</strong>提供文件、浏览器、数据库或外部服务能力。</p>
+                </div>
+                <div>
+                  <span class="method-tag blue">Agent</span>
+                  <p><strong>决策与执行者。</strong>规划步骤、选择工具、读取结果并继续行动。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="safety-card">
+              <div class="safety-head">
+                <span class="shield" aria-hidden="true">✓</span>
+                <div>
+                  <span class="card-kicker">TRUST BOUNDARY</span>
+                  <h3>第三方 Skill 使用底线</h3>
+                </div>
+              </div>
+              <ul class="check-list">
+                <li>先阅读 `SKILL.md`、脚本和依赖</li>
+                <li>确认不会读取或上传不必要的隐私数据</li>
+                <li>只授予完成任务所需的最小权限</li>
+                <li>先用测试样例验证，再用于正式任务</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="subsection-title">
+            <span>02 / 常用清单</span>
+            <h3>按用途查找 Skill</h3>
+          </div>
+          <div class="skill-catalog">
+            <article class="skill-group">
+              <span class="summary-label">DOCUMENTS</span>
+              <h3>文档与办公</h3>
+              <div class="skill-links">
+                <a href="https://github.com/anthropics/skills/tree/main/skills/pdf" target="_blank" rel="noreferrer"><strong>PDF</strong><small>读取、拆分、合并与 OCR</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/docx" target="_blank" rel="noreferrer"><strong>DOCX</strong><small>创建与编辑 Word 文档</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/pptx" target="_blank" rel="noreferrer"><strong>PPTX</strong><small>创建与解析演示文稿</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/xlsx" target="_blank" rel="noreferrer"><strong>XLSX</strong><small>处理表格、公式与图表</small></a>
+                <a href="https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook" target="_blank" rel="noreferrer"><strong>Jupyter Notebook</strong><small>组织可复现的数据分析</small></a>
+              </div>
+            </article>
+
+            <article class="skill-group">
+              <span class="summary-label">DEVELOPMENT</span>
+              <h3>开发、测试与协作</h3>
+              <div class="skill-links">
+                <a href="https://github.com/openai/skills/tree/main/skills/.system/skill-creator" target="_blank" rel="noreferrer"><strong>Skill Creator</strong><small>创建与优化 Skill</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder" target="_blank" rel="noreferrer"><strong>MCP Builder</strong><small>实现外部工具连接</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing" target="_blank" rel="noreferrer"><strong>WebApp Testing</strong><small>检查网页交互与控制台</small></a>
+                <a href="https://github.com/openai/skills/tree/main/skills/.curated/playwright" target="_blank" rel="noreferrer"><strong>Playwright</strong><small>浏览器自动化与复现</small></a>
+                <a href="https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci" target="_blank" rel="noreferrer"><strong>GH Fix CI</strong><small>排查 GitHub Actions</small></a>
+                <a href="https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments" target="_blank" rel="noreferrer"><strong>GH Address Comments</strong><small>处理 PR 审查意见</small></a>
+              </div>
+            </article>
+
+            <article class="skill-group">
+              <span class="summary-label">CREATIVE</span>
+              <h3>视觉、网页与内容创作</h3>
+              <div class="skill-links">
+                <a href="https://github.com/openai/skills/tree/main/skills/.system/imagegen" target="_blank" rel="noreferrer"><strong>Image Generation</strong><small>生成与编辑位图素材</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/canvas-design" target="_blank" rel="noreferrer"><strong>Canvas Design</strong><small>海报与静态视觉设计</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noreferrer"><strong>Frontend Design</strong><small>建立界面视觉方向</small></a>
+                <a href="https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder" target="_blank" rel="noreferrer"><strong>Web Artifacts Builder</strong><small>构建复杂交互网页</small></a>
+              </div>
+            </article>
+
+            <article class="skill-group">
+              <span class="summary-label">AGENT</span>
+              <h3>Agent 使用与扩展</h3>
+              <div class="skill-links">
+                <a href="https://github.com/openai/skills/tree/main/skills/.system/openai-docs" target="_blank" rel="noreferrer"><strong>OpenAI Docs</strong><small>核对官方产品与 API 行为</small></a>
+                <a href="https://github.com/openai/skills/tree/main/skills/.system/skill-installer" target="_blank" rel="noreferrer"><strong>Skill Installer</strong><small>安装与检查 Skill</small></a>
+                <a href="https://github.com/openai/skills/tree/main/skills/.system/plugin-creator" target="_blank" rel="noreferrer"><strong>Plugin Creator</strong><small>组织可复用能力包</small></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="prompt-card skill-prompt">
+            <div class="prompt-head">
+              <span>最小 SKILL.md 模板</span>
+              <button class="copy-button" type="button" data-copy-target="skill-template">
+                复制
+              </button>
+            </div>
+            <pre id="skill-template"><code>---
+name: course-note-review
+description: 检查课程 Markdown 的日期、标题层级、链接和术语一致性。用户要求审查或整理课程笔记时使用。
+---
+
+# Course Note Review
+
+1. 检查每一课的授课日期。
+2. 检查标题编号是否连续。
+3. 验证链接和本地文件路径。
+4. 汇总问题，保留已有的有效内容。</code></pre>
+          </div>
+
+          <a class="chapter-link" href="04-Skills与Agent.md">
+            <span>阅读第 3 课完整 Markdown</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </section>
+
         <section class="section-block section-anchor" id="review">
           <div class="section-heading module-heading">
             <div>
-              <div class="eyebrow">MODULE 04 · RECAP</div>
+              <div class="eyebrow">MODULE 05 · RECAP</div>
               <h2>复习、自测与行动</h2>
             </div>
             <p class="chapter-goal">
@@ -799,6 +994,11 @@ response = client.chat.completions.create(
               <span>03</span>
               <h3>一条协作链</h3>
               <p>Issue → Branch → Commit → PR → Merge</p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>一条 Skill 链</h3>
+              <p>Match → Load → Act → Verify</p>
             </article>
           </div>
 
@@ -843,6 +1043,16 @@ response = client.chat.completions.create(
                 Commit 是一次修改快照；Pull Request 是请求审查并把分支修改合并到目标分支。
               </p>
             </details>
+            <details class="quiz-card">
+              <summary>
+                <span>Q5</span>
+                Skill 和 Tool 有什么区别？
+                <i aria-hidden="true">+</i>
+              </summary>
+              <p>
+                Skill 提供完成一类任务的方法和检查流程；Tool 提供实际执行动作、访问外部系统或数据的能力。
+              </p>
+            </details>
           </div>
 
           <div class="practice-board">
@@ -853,7 +1063,7 @@ response = client.chat.completions.create(
                 <p>勾选进度会自动保存在当前浏览器中。</p>
               </div>
               <div class="progress-count">
-                <strong id="task-count">0 / 9</strong>
+                <strong id="task-count">0 / 11</strong>
                 <span>已完成</span>
               </div>
             </div>
@@ -940,6 +1150,24 @@ response = client.chat.completions.create(
                 </span>
                 <span class="task-module">GitHub</span>
               </label>
+              <label class="task-item">
+                <input type="checkbox" data-task="skill-boundary" />
+                <span class="custom-check"></span>
+                <span class="task-copy">
+                  <strong>区分 Skill 与 Tool</strong>
+                  <small>能说明流程与权限的边界</small>
+                </span>
+                <span class="task-module">Skills</span>
+              </label>
+              <label class="task-item">
+                <input type="checkbox" data-task="skill-create" />
+                <span class="custom-check"></span>
+                <span class="task-copy">
+                  <strong>创建一个最小 Skill</strong>
+                  <small>包含 name、description 与工作步骤</small>
+                </span>
+                <span class="task-module">Skills</span>
+              </label>
             </div>
 
             <div class="practice-footer">
@@ -981,13 +1209,23 @@ response = client.chat.completions.create(
               <small>修改、审查与合并</small>
               <i aria-hidden="true">↗</i>
             </a>
+            <a href="https://developers.openai.com/codex/skills" target="_blank" rel="noreferrer">
+              <span>Codex Skills</span>
+              <small>发现、创建与使用 Skill</small>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://agentskills.io" target="_blank" rel="noreferrer">
+              <span>Agent Skills 标准</span>
+              <small>目录结构与开放规范</small>
+              <i aria-hidden="true">↗</i>
+            </a>
           </div>
         </section>
       </main>
 
       <footer>
         <span>AI 学习手册 · 课程笔记</span>
-        <span>整理于 2026-12-07</span>
+        <span>整理于 2026-12-13</span>
         <a href="#overview">回到顶部 ↑</a>
       </footer>
     </div>
