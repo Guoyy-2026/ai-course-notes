@@ -1,12 +1,12 @@
 # 人工智能课程学习笔记
 
-> 版本：2.0
+> 版本：3.0
 >
-> 整理日期：2026-12-13
+> 整理日期：2026-12-15
 >
-> 内容范围：人工智能基础、DeepSeek API、GitHub 网页协作、Skills 与 Agent
+> 内容范围：人工智能基础、DeepSeek API、GitHub 网页协作、Skills 与 Agent、土壤与树体养分分析 Skill 实战
 
-这是一套“概念理解 + 动手实践 + 复习自测”三合一的课程笔记。内容按照真实学习顺序组织：先理解人工智能在解决什么问题，再通过 API 让模型进入自己的程序，用 [GitHub](https://github.com/) 管理文件和协作过程，最后通过 [Agent Skills](https://agentskills.io) 把专业任务流程交给 Agent 复用。
+这是一套“概念理解 + 动手实践 + 可复现研究 + 复习自测”四合一的学习笔记。内容按照真实学习顺序组织：先理解人工智能，再通过 API 让模型进入程序，用 [GitHub](https://github.com/) 保存与协作，通过 [Agent Skills](https://agentskills.io) 复用专业流程，最后把养分组成数据分析封装成可验证的研究 Skill。
 
 > **在线阅读：** [打开完整单页网页版](https://guoyy-2026.github.io/ai-course-notes/)
 
@@ -21,6 +21,8 @@ GitHub
      ↓  保存、展示与协作
 Skills 与 Agent
      ↓  封装专业流程并扩展能力
+养分分析 Skill 实战
+     ↓  用组成统计处理真实科研问题
 持续实践与复习
 ```
 
@@ -30,7 +32,8 @@ Skills 与 Agent
 | 第 2 课（上） | 2026-11-30 | 02 DeepSeek API | 程序或兼容工具怎样安全地调用大模型？ | 使用环境变量和 API Key 发出一次对话请求 |
 | 第 2 课（下） | 2026-11-30 | 03 GitHub 网页协作 | 文件怎样保存、追踪和多人协作？ | 创建仓库、上传文件、提交修改和发起 Pull Request |
 | 第 3 课 | 2026-12-07 | 04 Skills 与 Agent | Agent 怎样发现、加载并调用专业 Skill？ | 识别 Skill、Tool、MCP 的边界，并选择合适 Skill |
-| 复习 | — | 05 复习速查 | 怎样快速找回重点？ | 完成 10 分钟自测，定位薄弱知识点 |
+| 第 4 课 | 2026-12-14 | 05 土壤与树体养分分析 Skill 实战 | 怎样把专业分析方法封装成可复用、可验证的 Skill？ | 解释 `rclr`、稳健 Aitchison、PERMANOVA、`envfit` 和变异分解的适用边界 |
+| 复习 | — | 06 复习速查 | 怎样快速找回重点？ | 完成课程自测，定位薄弱知识点 |
 
 ## 文件导航
 
@@ -38,7 +41,8 @@ Skills 与 Agent
 - [02 DeepSeek API](02-DeepSeek-API.md)
 - [03 GitHub 网页协作](03-GitHub-网页协作.md)
 - [04 Skills 与 Agent](04-Skills与Agent.md)
-- [05 复习速查](05-复习速查.md)
+- [05 土壤与树体养分分析 Skill 实战](05-土壤与树体养分分析Skill实战.md)
+- [06 复习速查](06-复习速查.md)
 - [学习进度清单](学习进度清单.md)
 - [在线单页完整版](https://guoyy-2026.github.io/ai-course-notes/)
 - [网页源文件](index.html)
@@ -89,6 +93,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-site.ps1
 4. 创建一个最小自定义 Skill，并检查其触发描述与权限边界。
 5. 用 Issue 记录待改进项，通过分支和 Pull Request 提交修改。
 
+### 12 月 14 日：Skill 实战——养分组成数据分析
+
+1. 了解 `soil-tree-nutrient-analysis` Skill 的输入、分析步骤和结论边界。
+2. 区分养分组成变量与 pH、海拔、管理等外生协变量。
+3. 理解含零组成数据为什么使用 `rclr` 与稳健 Aitchison 距离。
+4. 掌握 PCA/RDA、PERMANOVA、`betadisper`、`envfit` 和 `varpart` 的作用。
+5. 能区分“演示数据验证了软件流程”和“得到真实芒果营养诊断结论”。
+6. 按照随机种子、包版本和复现报告记录分析证据。
+
 ## 首先纠正一个常见说法
 
 “使用 [DeepSeek](https://platform.deepseek.com/) API Key 登录 [ChatGPT](https://chatgpt.com/)”在严格意义上并不成立。ChatGPT 是面向用户的聊天产品，DeepSeek API Key 是调用 DeepSeek 模型的开发者凭证，两者不是同一个账号系统。
@@ -115,5 +128,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-site.ps1
 - [Agent Skills 开放标准](https://agentskills.io)
 - [OpenAI Skills Catalog](https://github.com/openai/skills)
 - [Anthropic Agent Skills 示例仓库](https://github.com/anthropics/skills)
+- [digitalskill：土壤与树体养分数据分析](https://github.com/Guoyy-2026/digitalskill)
+- [vegan 官方文档](https://vegandevs.github.io/vegan/)
+- [vegan 官方源码](https://github.com/vegandevs/vegan)
 
 > 产品界面、模型名称和价格可能变化。实践前应再次查看官方文档；本笔记把容易变化的细节单独标出，避免死记。

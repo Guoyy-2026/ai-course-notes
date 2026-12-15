@@ -52,9 +52,19 @@ $documents = @(
         Tag = "AGENT SKILLS"
     },
     @{
-        Id = "review"
-        File = "05-复习速查.md"
+        Id = "lesson-05"
+        File = "05-土壤与树体养分分析Skill实战.md"
         Index = "05"
+        Lesson = "第 4 课"
+        Date = "2026 年 12 月 14 日"
+        Title = "土壤与树体养分分析 Skill 实战"
+        Summary = "用 vegan 完成组成数据转换、多元统计、可重复性验证和受限结论。"
+        Tag = "SKILL PRACTICE"
+    },
+    @{
+        Id = "review"
+        File = "06-复习速查.md"
+        Index = "06"
         Lesson = "课程复习"
         Date = "10 分钟总复习"
         Title = "复习速查与自测"
@@ -64,11 +74,11 @@ $documents = @(
     @{
         Id = "learning-progress"
         File = "学习进度清单.md"
-        Index = "06"
+        Index = "07"
         Lesson = "实践清单"
         Date = "可持续更新"
         Title = "学习进度清单"
-        Summary = "逐项检查概念理解、API 实践、GitHub 协作与 Skills 能力。"
+        Summary = "逐项检查概念理解、API、GitHub、Skills 与可复现数据分析能力。"
         Tag = "CHECKLIST"
     }
 )
@@ -158,11 +168,14 @@ $template = @'
         <a class="nav-link" href="#lesson-04">
           <span class="nav-number">04</span><span>Skills 与 Agent</span>
         </a>
+        <a class="nav-link" href="#lesson-05">
+          <span class="nav-number">05</span><span>养分分析实战</span>
+        </a>
         <a class="nav-link" href="#review">
-          <span class="nav-number">05</span><span>复习速查</span>
+          <span class="nav-number">06</span><span>复习速查</span>
         </a>
         <a class="nav-link" href="#learning-progress">
-          <span class="nav-number">06</span><span>学习进度</span>
+          <span class="nav-number">07</span><span>学习进度</span>
         </a>
       </nav>
 
@@ -218,7 +231,7 @@ $template = @'
             </p>
             <div class="hero-actions">
               <a class="primary-button" href="#lesson-01">从头阅读 <span>↓</span></a>
-              <a class="ghost-button" href="#lesson-04">直达 Skills</a>
+              <a class="ghost-button" href="#lesson-05">直达技能实战</a>
             </div>
           </div>
           <div class="reader-overview">
@@ -228,12 +241,13 @@ $template = @'
               <li><strong>02</strong> 用 API 连接模型</li>
               <li><strong>03</strong> 用 GitHub 保存协作</li>
               <li><strong>04</strong> 用 Skills 扩展 Agent</li>
-              <li><strong>05</strong> 复习、自测与实践</li>
+              <li><strong>05</strong> 完成养分分析 Skill 实战</li>
+              <li><strong>06</strong> 复习、自测与实践</li>
             </ol>
           </div>
           <div class="hero-stats">
-            <div class="stat"><strong>3</strong><span>次课程</span></div>
-            <div class="stat"><strong>5</strong><span>份完整笔记</span></div>
+            <div class="stat"><strong>4</strong><span>次课程</span></div>
+            <div class="stat"><strong>6</strong><span>份完整笔记</span></div>
             <div class="stat"><strong>1</strong><span>个阅读页面</span></div>
             <div class="stat"><strong>∞</strong><span>持续更新</span></div>
           </div>
@@ -256,7 +270,7 @@ __ARTICLES__
 
       <footer>
         <span>人工智能课程笔记 · 单页完整版</span>
-        <span>最后整理：2026-12-13</span>
+        <span>最后整理：2026-12-15</span>
         <a href="#overview">回到顶部 ↑</a>
       </footer>
     </div>
